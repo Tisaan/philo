@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/16 15:52:34 by tseche            #+#    #+#             */
+/*   Updated: 2026/03/25 16:00:59 by tseche           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/philo.h"
+
+void	display(t_routine *rt, int j, char *mess)
+{
+	struct timeval	tv;
+
+	pthread_mutex_lock(rt->io);
+	gettimeofday(&tv, NULL);
+	printf("|%d| %d %s\n", timediff(rt->start, tv), j, mess);
+	pthread_mutex_unlock(rt->io);
+}
+
+int	timediff(struct timeval tv1, struct timeval tv2)
+{
+	__int64_t	dsec;
+	__int64_t	dmill;
+
+	dsec = tv2.tv_sec - tv1.tv_sec;
+	dmill = tv2.tv_usec - tv1.tv_usec;
+	return (dsec * 1000 + dmill / 1000);
+}
