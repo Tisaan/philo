@@ -21,9 +21,9 @@ bool	did_the_essence_fly_away(t_routine *rt)
 	while (rt->philo && rt->philo[i])
 	{
 		gettimeofday(&tv, NULL);
+		printf("|%d| last:%ld, die:%d\n", timediff(rt->start, tv), rt->philo[i]->last_meal, rt->ttd);
 		if (timediff(rt->start, tv) - rt->philo[i]->last_meal >= rt->ttd)
 		{
-			gettimeofday(&tv, NULL);
 			rt->dead = 1;
 			display(rt, i, "is dead");
 			return (true);

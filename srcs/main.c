@@ -6,7 +6,7 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/13 19:07:09 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/25 16:30:42 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/25 18:47:00 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,9 +103,10 @@ int	main(int ac, char **av)
 		return (1);
 	if (!esse_est_percipi_aut_percipere(rt))
 		return (1);
+	start_thread(rt);
 	pthread_create(&moni, NULL, monitor, rt);
-	join(rt);
 	pthread_join(moni, NULL);
+	join(rt);
 	clear(rt);
 	return (0);
 }

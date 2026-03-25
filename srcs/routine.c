@@ -6,7 +6,7 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/16 15:48:35 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/25 16:32:33 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/25 19:20:59 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ void	*routine(void *p)
 	{
 		display(pl->rt, pl->id, "has taken a fork");
 		usleep(pl->rt->ttd * 1000);
+		display(pl->rt, pl->id, "died");
 		return (NULL);
 	}
 	while (1)
@@ -61,7 +62,7 @@ void	*routine(void *p)
 		eat(pl);
 		display(pl->rt, pl->id, "is sleeping");
 		usleep(pl->rt->tts * 1000);
-		display(pl->rt, pl->id, "is sleeping");
+		display(pl->rt, pl->id, "is thinking");
 		usleep(100);
 	}
 	return (NULL);
@@ -69,10 +70,9 @@ void	*routine(void *p)
 
 void	*monitor(void *r)
 {
-	t_routine		*rt;
+	t_routine	*rt;
 
 	rt = (t_routine *)r;
-
 	while (1)
 	{
 		pthread_mutex_lock(rt->check);
@@ -81,13 +81,14 @@ void	*monitor(void *r)
 			pthread_mutex_unlock(rt->check);
 			break ;
 		}
+		/*
 		else if (must_ate(rt->nbe, rt))
 		{
 			pthread_mutex_unlock(rt->check);
 			break ;
-		}
-		usleep(100);
+		}*/
 		pthread_mutex_unlock(rt->check);
+		usleep(1000);
 	}
 	return (NULL);
 }
