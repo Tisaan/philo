@@ -6,7 +6,7 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/16 15:37:06 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/27 16:33:36 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/31 16:40:34 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	prima_impressio(t_routine *rt, int i)
 		rt->philo[j] = malloc(sizeof(t_philo));
 		if (!rt->philo[j])
 		{
-			clear(rt);
+			clear(rt, 0);
 			return (false);
 		}
 		memset(rt->philo[j], 0, sizeof(t_philo));

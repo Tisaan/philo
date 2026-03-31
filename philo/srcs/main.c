@@ -6,22 +6,25 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/13 19:07:09 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/31 13:32:24 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/31 16:40:02 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
-void	clear(t_routine *rt)
+void	clear(t_routine *rt, int p)
 {
 	int	i;
 
 	i = 0;
-	while (i < rt->nbpf && rt->philo[i])
+	if (!p)
 	{
-		if (rt->philo[i]->forks.__align)
-			pthread_mutex_destroy(&rt->philo[i]->forks);
-		free(rt->philo[i++]);
+		while (i < rt->nbpf && rt->philo[i])
+		{
+			if (rt->philo[i]->forks.__align)
+				pthread_mutex_destroy(&rt->philo[i]->forks);
+			free(rt->philo[i++]);
+		}
 	}
 	free(rt->philo);
 	pthread_mutex_destroy(&rt->io);
@@ -94,7 +97,7 @@ int	main(int ac, char **av)
 	memset(rt, 0, sizeof(t_routine));
 	if (parse_args(av, rt) == false)
 	{
-		clear(rt);
+		clear(rt, 1);
 		return (1);
 	}
 	if (!esse_est_percipi_aut_percipere(rt))
@@ -105,6 +108,6 @@ int	main(int ac, char **av)
 	pthread_create(&moni, NULL, monitor, rt);
 	pthread_join(moni, NULL);
 	join(rt);
-	clear(rt);
+	clear(rt, 0);
 	return (0);
 }

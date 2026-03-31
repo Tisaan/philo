@@ -6,7 +6,7 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/13 18:05:00 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/31 13:33:34 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/31 16:40:21 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,6 @@ void	*routine(void *pl);
 int		timediff(t_routine *rt, struct timeval tv2);
 void	eat(t_philo *pl);
 bool	must_ate(int nbe, t_routine *rt);
-void	clear(t_routine *rt);
+void	clear(t_routine *rt, int p);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/13 19:07:04 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/30 18:42:02 by tseche           ###   ########.fr       */
+/*   Updated: 2026/03/31 16:37:21 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,15 @@ int	safe_atoi(char *s, int z)
 	{
 		nb *= 10;
 		nb += (*s - '0');
-		if (nb >= INT_MAX || nb <= INT_MIN)
+		if (nb > INT_MAX || nb <= INT_MIN)
 		{
 			printf("the argument [%d] overflow an int\n", z + 1);
 			return (-1);
 		}
 		s++;
 	}
+	if (nb == 0)
+		return (-1);
 	return (nb);
 }
 
