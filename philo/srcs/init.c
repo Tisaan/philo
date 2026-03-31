@@ -1,33 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tseche <tseche@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/16 15:52:34 by tseche            #+#    #+#             */
-/*   Updated: 2026/03/25 16:00:59 by tseche           ###   ########.fr       */
+/*   Created: 2026/03/16 15:37:06 by tseche            #+#    #+#             */
+/*   Updated: 2026/03/27 16:33:36 by tseche           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philo.h"
 
-void	display(t_routine *rt, int j, char *mess)
+int	prima_impressio(t_routine *rt, int i)
 {
-	struct timeval	tv;
+	int	j;
 
-	pthread_mutex_lock(rt->io);
-	gettimeofday(&tv, NULL);
-	printf("|%d| %d %s\n", timediff(rt->start, tv), j, mess);
-	pthread_mutex_unlock(rt->io);
-}
-
-int	timediff(struct timeval tv1, struct timeval tv2)
-{
-	__int64_t	dsec;
-	__int64_t	dmill;
-
-	dsec = tv2.tv_sec - tv1.tv_sec;
-	dmill = tv2.tv_usec - tv1.tv_usec;
-	return (dsec * 1000 + dmill / 1000);
+	j = 0;
+	while (j < i)
+	{
+		rt->philo[j] = malloc(sizeof(t_philo));
+		if (!rt->philo[j])
+		{
+			clear(rt);
+			return (false);
+		}
+		memset(rt->philo[j], 0, sizeof(t_philo));
+		rt->philo[j]->id = j + 1;
+		rt->philo[j]->last_meal = 0;
+		rt->philo[j]->nb_meal = 0;
+		rt->philo[j]->rt = rt;
+		pthread_mutex_init(&rt->philo[j]->forks, NULL);
+		j++;
+	}
+	return (true);
 }

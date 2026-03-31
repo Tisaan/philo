@@ -16,18 +16,22 @@ bool	did_the_essence_fly_away(t_routine *rt)
 {
 	struct timeval	tv;
 	int				i;
+	int				diff;
 
 	i = 0;
 	while (rt->philo && rt->philo[i])
 	{
+		pthread_mutex_lock(&rt->io);
 		gettimeofday(&tv, NULL);
-		printf("|%d| last:%ld, die:%d\n", timediff(rt->start, tv), rt->philo[i]->last_meal, rt->ttd);
-		if (timediff(rt->start, tv) - rt->philo[i]->last_meal >= rt->ttd)
+		diff = timediff(rt, tv);
+		if (diff - rt->philo[i]->last_meal >= rt->ttd)
 		{
 			rt->dead = 1;
-			display(rt, i, "is dead");
+			printf("|%d| %d died\n", diff, rt->philo[i]->id);
+			pthread_mutex_unlock(&rt->io);
 			return (true);
 		}
+		pthread_mutex_unlock(&rt->io);
 		i++;
 	}
 	return (false);
@@ -49,6 +53,9 @@ bool	must_ate(int nbe, t_routine *rt)
 		i++;
 	}
 	if (c == rt->nbpf)
+	{
+		rt->dead = 1;
 		return (true);
+	}
 	return (false);
 }
